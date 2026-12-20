@@ -58,6 +58,10 @@ Di GitHub Actions, jalankan workflow *Build & Release (All Branches)* dengan `me
 - **whitebelyash**, **Leb-Sun**, **Alex Sanz**, **Dhruv Mark Collins**, **Hugo223**, **StevenMX**: patch, riset, dan kontribusi dari driver dasar.
 - **Mesa project**: sumber Turnip (lisensi MIT).
 
+## Laporan dan diskusi
+Laporan bug dan diskusi lewat Telegram: https://t.me/Rizzn_FR (DM dipersilakan).
+Sertakan nama game, perangkat, menit saat crash, dan log Peanuts Native jika ada.
+
 ## Lisensi
 
 Repositori ini memakai GPL-3.0. Mesa tetap di bawah lisensi MIT dari proyek Mesa.
