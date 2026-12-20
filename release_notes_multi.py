@@ -183,7 +183,8 @@ def main():
     add("> Not officially supported — do **not** report issues to Mesa upstream.")
     add("")
     add("## Support")
-    add("- Need help? https://t.me/vauzi_17")
+    add("- Issues and questions: https://github.com/Propeler2204/Adreno710Turnip/issues")
+    add("- Base driver: Vauzi-17 710 720 and 722 (https://github.com/Vauzi-17/710). Report problems with this build here, not to the original author.")
     add("")
     add("---")
     add("")
@@ -341,7 +342,7 @@ def main():
 
     # GPU Support
     add("## GPU Support")
-    add("Supports all GPUs currently supported by Mesa, including Adreno 6xx, 7xx, and 8xx series.")
+    add("Tested only on Adreno 710 (POCO X6 5G). Adreno 720 and 722 are built from the same source but untested. Other Adreno GPUs are untested with this build.")
     add("For the complete and up-to-date device list, see:")
     add(f"{MESA_WEB}/-/blob/main/src/freedreno/common/freedreno_devices.py")
     add("")
