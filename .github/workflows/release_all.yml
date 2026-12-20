@@ -814,7 +814,7 @@ jobs:
       uses: softprops/action-gh-release@v2
       with:
         tag_name: ${{ env.RELEASE_VERSION }}
-        name: Turnip Adreno 710,720,722 v${{ env.RELEASE_VERSION }}
+        name: Turnip 710 / 720 / 722 v${{ env.RELEASE_VERSION }} (Vauzi base, modified)
         body_path: RELEASE_NOTES.md
         draft: ${{ needs.prepare.outputs.draft == 'true' }}
         prerelease: ${{ needs.prepare.outputs.prerelease == 'true' }}
