@@ -75,7 +75,7 @@ platform_sdkver="36"
 # meta.json fields
 DRIVER_NAME="${DRIVER_NAME:-710 720 & 722}"
 DRIVER_DESCRIPTION="${DRIVER_DESCRIPTION:-Turnip driver for Adreno 710/720/722}"
-DRIVER_AUTHOR="${DRIVER_AUTHOR:-vauzi}"
+DRIVER_AUTHOR="${DRIVER_AUTHOR:-rizz}"
 ZIP_PREFIX="${ZIP_PREFIX:-Turnip-710-720-722}"
 
 info(){ echo -e "${green}$*${nocolor}"; }
