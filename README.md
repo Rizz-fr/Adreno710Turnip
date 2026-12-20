@@ -1,34 +1,67 @@
-# Mesa Turnip Driver
+# Turnip 710 / 720 / 722 (Vauzi base, modified)
 
-Custom Turnip (Mesa Freedreno Vulkan) builds for Android, with specific hardware tuning for **Adreno 710, 720, 722, and 810**, while retaining broad compatibility across **Adreno 6xx, 7xx, and 8xx**.
+Mesa Turnip (Freedreno Vulkan) driver for **Adreno 710, 720, and 722** Android GPUs, based on the **710 720 & 722** driver by **Vauzi-17** (fork of [Vauzi-17/710](https://github.com/Vauzi-17/710)), modified by **Propeler2204** with **Claude AI**.
 
-## Hardware Coverage
-- **Primary Tuning Focus:**
-  - **Adreno 710:** Snapdragon 6 Gen 1, 6 Gen 3, 6s Gen 4, 7s Gen 2
-  - **Adreno 720:** Snapdragon 7 Gen 3
-  - **Adreno 722:** Snapdragon 7 Gen 4
-  - **Adreno 810:** Snapdragon 7s Gen 3, 6 Gen 4, 7s Gen 4
-- **General Compatibility:** Other Adreno 6xx, 7xx, and 8xx devices supported upstream by Turnip.
+> **Ringkasan (Bahasa Indonesia):** Driver ini dibuat dari driver Vauzi-17 dan dimodifikasi oleh Propeler2204 bersama Claude AI. Yang sudah diuji hanya di Poco X6 5G (Adreno 710) dengan Peanuts Native (Stray, Luigi's Mansion) dan GTA 5 port Xhyn. Belum diuji di GameHub, Winlator, atau GPU lain.
 
-## Driver Variants
-- `Turnip-*-vX.zip`: Universal baseline build for general use.
-- `Turnip-*-vX-sw.zip`: Tuned for Nintendo Switch emulators (Eden, etc.) with sysmem and color pipeline adjustments.
-- `Turnip-*-vX-win.zip`: Tuned for Winlator and DirectX emulation (DXVK / VKD3D-Proton).
+## Release yang diuji: `safe` (branch `sw-safe`)
 
-Latest releases: [GitHub Releases](https://github.com/Vauzi-17/710/releases)
+| | |
+|---|---|
+| Mesa | commit `2cb8e8d37358242a068e7449ced9058890141538` (Mesa 27.0.0-devel) |
+| Vulkan | 1.4.370 |
+| Target GPU | Adreno 710 (diuji). 720 dan 722 dibangun, tetapi belum diuji |
+| Diuji di | Xiaomi/POCO X6 5G (garnet), Snapdragon 7s Gen 2 |
+| Diuji dengan | Stray dan Luigi's Mansion (Peanuts Native), GTA 5 port Xhyn |
+| Belum diuji | GameHub, Winlator, emulator lain, perangkat lain |
 
-## Runtime Configuration (`default_env.conf`)
-Optional environment variables can be overridden at runtime without rebuilding:  
-`/sdcard/Android/data/<package_name>/files/default_env.conf`  
-*(Recommended baseline: `TU_DEBUG=sysmem` for rendering stability)*
+**Peringatan**
 
-## AI Assistance & Experimental Notice
-Portions of the patches and scripts in this repository were generated or refactored with the help of Large Language Models (LLMs). While verified through hardware testing and driver traces, they remain experimental and might cause errors or instability in untested games.
+- Varian ini memaksa GPU ke clock tinggi. Patch 17 memakai mode `p2` (governor KGSL dimatikan, turbo dipaksa). Konsumsi daya dan suhu bisa naik. Pantau suhu saat pertama kali memakai driver ini.
+- Belum ada penyebab tunggal yang terbukti untuk semua gejala. Driver ini dinilai dari hasil pengujian di perangkat di atas, bukan dari analisis kode saja.
+- Jika sebuah game crash, catat nama game, menit saat crash, dan isi log Peanuts Native.
 
-## Building
+## Isi patch (`sw-safe`)
+
+- **Aktif:** UBWC/gralloc (01, 14–16), perf variant `p2` (17), default env (20), Z/LRZ/BGRA (30–33, 37), sysmem-only rendering (36), tuning per GPU (40, 50, 56), shader cache otomatis dimatikan (65).
+- **Nonaktif:** optimasi sinkronisasi dan state (60–63), patch khusus A8XX (06–09, 11–12, 18–19, 48, 51–54). Patch A8XX tidak dipakai di Adreno 710. Patch sinkronisasi dimatikan karena menjadi tersangka utama crash, tetapi tidak dibuktikan secara terpisah.
+
+Setiap patch memiliki header yang menyebut sumbernya. Patch `From: Vauzi-17` berasal dari driver dasar.
+
+## Pasang
+
+1. Unduh zip dari halaman **Releases**.
+2. Ekstrak ke folder driver emulator. Untuk Peanuts Native, letakkan di `files/gpu_drivers/<nama_folder>` lalu pilih di launcher.
+3. Opsional: buat `default_env.conf` di `/sdcard/Android/data/<package>/files/` untuk mengubah variabel `TU_*`. Berkas contoh ikut dalam release.
+
+## Build
+
 ```bash
-BUILD_VERSION=4.5 bash turnip_builder.sh
+MESA_REF=2cb8e8d37358242a068e7449ced9058890141538 BUILD_VERSION=4.9 bash turnip_builder.sh
 ```
 
-## Credits
-Special thanks to **whitebelyash**, **Leb-Sun**, **Max Jividen**, **Alex Sanz**, **Dhruv Mark Collins**, **Hugo223**, and **StevenMX** for their patches, research, and contributions.
+Di GitHub Actions, jalankan workflow *Build & Release (All Branches)* dengan `mesa_ref` yang sama dan `extra_branches` diisi `sw-safe:safe`.
+
+## Cabang
+
+| Cabang | Isi | Status |
+|---|---|---|
+| `main` | builder dengan patch 01 saja | universal, belum diuji |
+| `sw-2` | patch sw dari Vauzi, dengan patch A8XX dimatikan | crash saat diuji |
+| `sw-safe` | `sw-2` dengan patch sinkronisasi dimatikan | **release yang diuji** |
+
+## Kredit
+
+- **Vauzi-17**: driver dasar 710 720 & 722 ([Vauzi-17/710](https://github.com/Vauzi-17/710)) dan patch yang ditandai `From: Vauzi-17`.
+- **Propeler2204 + Claude AI**: modifikasi, pengaturan Mesa, workflow, dan README.
+- **MaxsTechReview (Max Jividen)**: patch A8XX 06 dan 09 (saat ini nonaktif untuk Adreno 710).
+- **whitebelyash**, **Leb-Sun**, **Alex Sanz**, **Dhruv Mark Collins**, **Hugo223**, **StevenMX**: patch, riset, dan kontribusi dari driver dasar.
+- **Mesa project**: sumber Turnip (lisensi MIT).
+
+## Lisensi
+
+Repositori ini memakai GPL-3.0. Mesa tetap di bawah lisensi MIT dari proyek Mesa.
+
+## Catatan AI
+
+Sebagian patch dan skrip di repositori ini dibuat atau direvisi dengan bantuan model bahasa (LLM). Hasilnya diuji di perangkat, tetapi tetap eksperimental dan dapat menyebabkan error atau ketidakstabilan di game yang belum diuji.
