@@ -59,7 +59,7 @@ Di GitHub Actions, jalankan workflow *Build & Release (All Branches)* dengan `me
 - **Mesa project**: sumber Turnip (lisensi MIT).
 
 ## Laporan dan diskusi
-Laporan bug dan diskusi lewat Telegram: https://t.me/Rizzn_FR (DM dipersilakan).
+Laporan bug dan diskusi lewat Telegram: https://t.me/AdrenoTurnipDriver_Rizz_FR (DM dipersilakan).
 Sertakan nama game, perangkat, menit saat crash, dan log Peanuts Native jika ada.
 
 ## Lisensi

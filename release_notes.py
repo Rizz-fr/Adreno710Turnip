@@ -235,7 +235,7 @@ def main():
     add("> Not officially supported — do **not** report issues to Mesa upstream.")
     add("")
     add("## Support")
-    add("- Bug reports and discussion: Telegram https://t.me/Rizzn_FR (DM welcome)")
+    add("- Bug reports and discussion: Telegram https://t.me/AdrenoTurnipDriver_Rizz_FR (DM welcome)")
     add("- Base driver: Vauzi-17 710 720 and 722 (https://github.com/Vauzi-17/710). Send problems with this build to the Telegram above, not to the original author.")
     add("")
     add("---")
